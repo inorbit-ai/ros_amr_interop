@@ -1898,3 +1898,44 @@ def test_vda5050_controller_state_from_adapter_safety_state_unset(
 
     assert node._current_state.safety_state.e_stop == SafetyState.NONE
     assert not node._current_state.safety_state.field_violation
+
+
+def test_vda5050_controller_state_from_adapter_safety_state_cleared(
+    mocker,
+    adapter_node,
+    action_server_nav_to_node,
+    action_server_process_vda_action,
+    service_get_state,
+    service_supported_actions,
+):
+    # A reported e-stop and field violation clear once the adapter leaves safety_state unset again
+    node = VDA5050Controller()
+    adapter_state = GetState.Response()
+    adapter_state.state.safety_state = SafetyState(e_stop=SafetyState.MANUAL, field_violation=True)
+    node._update_state_from_adapter(adapter_state)
+    assert node._current_state.safety_state.e_stop == SafetyState.MANUAL
+    assert node._current_state.safety_state.field_violation
+
+    node._update_state_from_adapter(GetState.Response())
+
+    assert node._current_state.safety_state.e_stop == SafetyState.NONE
+    assert not node._current_state.safety_state.field_violation
+
+
+def test_vda5050_controller_state_from_adapter_field_violation_without_e_stop(
+    mocker,
+    adapter_node,
+    action_server_nav_to_node,
+    action_server_process_vda_action,
+    service_get_state,
+    service_supported_actions,
+):
+    # A field violation is kept when the adapter leaves e_stop empty
+    node = VDA5050Controller()
+    adapter_state = GetState.Response()
+    adapter_state.state.safety_state = SafetyState(e_stop="", field_violation=True)
+
+    node._update_state_from_adapter(adapter_state)
+
+    assert node._current_state.safety_state.e_stop == SafetyState.NONE
+    assert node._current_state.safety_state.field_violation

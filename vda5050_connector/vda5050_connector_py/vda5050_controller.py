@@ -731,12 +731,14 @@ class VDA5050Controller(Node):
                 "battery_state": order_state.state.battery_state,
                 "errors": current_errors + order_state.state.errors,
                 "informations": order_state.state.informations,
-                "operating_mode": order_state.state.operating_mode
+                "operating_mode": order_state.state.operating_mode,
+                "safety_state": VDASafetyState(
+                    # An adapter that leaves e_stop unset reports no e-stop
+                    e_stop=order_state.state.safety_state.e_stop or VDASafetyState.NONE,
+                    field_violation=order_state.state.safety_state.field_violation,
+                ),
             }
         )
-        # Pass on the adapter's e-stop and field state, keep NONE if it leaves e_stop unset
-        if order_state.state.safety_state.e_stop:
-            self._update_state({"safety_state": order_state.state.safety_state})
 
     # Instant Actions
 
