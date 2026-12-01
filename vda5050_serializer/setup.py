@@ -18,7 +18,7 @@ setup(
     description='The serialization/deserialization functions to be loaded into ' +
     'the mqtt_bridge. During(de-)serialization the case of the keys is corrected' +
     ' from snake_case on ROS side to dromedaryCase on MQTT/JSON side ',
-    license='Apache2.0',
+    license='Apache-2.0',
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [

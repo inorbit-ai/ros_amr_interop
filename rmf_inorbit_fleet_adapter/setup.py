@@ -22,7 +22,7 @@ setup(
     maintainer='Julian Cerruti',
     maintainer_email='julian@inorbit.ai',
     description='Full Control Fleet Adapter for integrating InOrbit with Open-RMF',
-    license='3-Clause BSD License',
+    license='BSD-3-Clause',
     entry_points={
         'console_scripts': [
             'fleet_adapter=rmf_inorbit_fleet_adapter.fleet_adapter:main',

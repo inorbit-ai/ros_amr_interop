@@ -7,7 +7,9 @@
   <maintainer email="leandro@inorbit.ai">Leandro Pineda</maintainer>
   <author email="alejandro.duarte@ekumenlabs.com">John Alejandro Duarte Carrasco</author>
   <author email="leandro@inorbit.ai">Leandro Pineda</author>
-  <license file="LICENSE">BSD Clause 3</license>
+  <license file="LICENSE">BSD-3-Clause</license>
+  <!-- vda5050_connector_py/rewritten_yaml.py comes from Nav2 (Intel) -->
+  <license file="LICENSE-Apache-2.0">Apache-2.0</license>
 
   <member_of_group>rosidl_interface_packages</member_of_group>
 
