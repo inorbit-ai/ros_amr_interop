@@ -8,7 +8,7 @@
     the case of the keys is corrected from snake_case on ROS side to dromedaryCase on MQTT/JSON side
   </description>
   <maintainer email="jannik.abbenseth@ipa.fraunhofer.de">Jannik Abbenseth</maintainer>
-  <license>Apache2.0</license>
+  <license file="LICENSE">Apache-2.0</license>
 
   <test_depend>ament_copyright</test_depend>
   <test_depend>ament_flake8</test_depend>

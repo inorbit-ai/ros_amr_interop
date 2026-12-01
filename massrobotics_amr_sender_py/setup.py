@@ -29,7 +29,7 @@ setup(
     maintainer="InOrbit",
     maintainer_email="support@inorbit.ai",
     description="ROS2 node implementing a MassRobotics AMR Interoperability Sender",
-    license="3-Clause BSD License",
+    license="BSD-3-Clause",
     tests_require=["pytest"],
     entry_points={
         "console_scripts": [

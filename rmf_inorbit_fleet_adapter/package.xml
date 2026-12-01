@@ -8,7 +8,9 @@
   <author email="tomasbadenes@gmail.com">Tomás Badenes</author>
   <maintainer email="julian@inorbit.ai">Julian Cerruti</maintainer>
   <url type="repository">https://github.com/inorbit-ai/ros_amr_interop</url>
-  <license file="LICENSE">3-Clause BSD License</license>
+  <license file="LICENSE">BSD-3-Clause</license>
+  <!-- fleet_adapter.py, RobotClientAPI.py and RobotCommandHandle.py are based on OSRF code -->
+  <license file="LICENSE-Apache-2.0">Apache-2.0</license>
 
   <build_depend>python3-pip</build_depend>
 
