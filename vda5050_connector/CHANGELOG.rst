@@ -10,6 +10,9 @@ Changelog for package vda5050_connector
 * ``ExtendNavigation`` is rejected once the goal is over, so a late extension
   is no longer appended to a finished goal.
   (`#98 <https://github.com/inorbit-ai/ros_amr_interop/issues/98>`_)
+* The published state carries the adapter's ``safety_state`` (e-stop and
+  field violation). Before, it always reported ``eStop: NONE``.
+  (`#99 <https://github.com/inorbit-ai/ros_amr_interop/issues/99>`_)
 * Declare Apache-2.0 for ``rewritten_yaml.py`` (from Nav2) and ship its
   text, and use SPDX license identifiers.
   (`#100 <https://github.com/inorbit-ai/ros_amr_interop/issues/100>`_)
