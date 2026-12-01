@@ -14,6 +14,7 @@
 
 # Package: nav2_common: https://github.com/ros-planning/navigation2
 # Script link: https://github.com/ros-planning/navigation2/blob/main/nav2_common/nav2_common/launch/rewritten_yaml.py
+# Modified from the original.
 
 from typing import Dict
 from typing import List

@@ -5,7 +5,7 @@
   <version>2.0.0</version>
   <description>MassRobotics AMR Interop Sender</description>
   <maintainer email="support@inorbit.ai">InOrbit</maintainer>
-  <license>BSD-3-Clause</license>
+  <license file="LICENSE">BSD-3-Clause</license>
 
   <exec_depend>python3-websockets</exec_depend>
   <!-- kdl is used for processing Twist messages -->

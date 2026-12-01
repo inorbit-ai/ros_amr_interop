@@ -13,7 +13,7 @@
   <maintainer email="jba@ipa.fhg.de">Jannik Abbenseth</maintainer>
 
 
-  <license>BSD-3-Clause</license>
+  <license file="LICENSE">BSD-3-Clause</license>
 
 
   <url type="website">https://www.vda.de/dam/vda/publications/2019/Logistik/VDA5050.pdf</url> -->
