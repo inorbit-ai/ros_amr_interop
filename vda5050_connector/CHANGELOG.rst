@@ -2,6 +2,18 @@
 Changelog for package vda5050_connector
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+2.0.1 (2026-12-01)
+------------------
+* New navigation goals are rejected while a goal is active, even when the
+  AGV isn't moving (e.g. paused).
+  (`#97 <https://github.com/inorbit-ai/ros_amr_interop/issues/97>`_)
+* ``ExtendNavigation`` is rejected once the goal is over, so a late extension
+  is no longer appended to a finished goal.
+  (`#98 <https://github.com/inorbit-ai/ros_amr_interop/issues/98>`_)
+* Declare Apache-2.0 for ``rewritten_yaml.py`` (from Nav2) and ship its
+  text, and use SPDX license identifiers.
+  (`#100 <https://github.com/inorbit-ai/ros_amr_interop/issues/100>`_)
+
 2.0.0 (2026-11-14)
 ------------------
 * First release for ROS 2 Humble.

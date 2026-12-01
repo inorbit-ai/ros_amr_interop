@@ -2,6 +2,11 @@
 Changelog for package vda5050_msgs
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+2.0.1 (2026-12-01)
+------------------
+* Ship the BSD-3-Clause license text with the package, and use the SPDX
+  license identifier. (`#100 <https://github.com/inorbit-ai/ros_amr_interop/issues/100>`_)
+
 2.0.0 (2026-11-14)
 ------------------
 * **Breaking:** ``NodeState.position`` is now ``node_position`` and
