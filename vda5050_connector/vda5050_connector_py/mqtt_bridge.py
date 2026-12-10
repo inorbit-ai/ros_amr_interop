@@ -205,14 +205,15 @@ def generate_vda_instant_action_msg(instant_action):
 
 def generate_vda5050_topic_alias(vda_version):
     """
-    Create an alias for the current vda5050 version. The aliases are needed to
-    create the mqtt topics.
+    Create an alias for the current vda5050 version.
+
+    The aliases are needed to create the mqtt topics.
 
     Args:
     ----
         vda_version (string): VDA5050 version with format x.x.x.
 
-    Raises:
+    Raises
     ------
         ValueError if the alias is not within the supported values.
 
@@ -220,6 +221,7 @@ def generate_vda5050_topic_alias(vda_version):
     -------
         The alias of the version. For example, for the version '2.0.0', the alias is
         'v2'
+
     """
     if vda_version in SUPPORTED_PROTOCOL_VERSIONS:
         return f"v{vda_version[0]}"
@@ -322,7 +324,7 @@ class MQTTBridge(Node):
         self.logger.info(f"Node {NODE_NAME} has started successfully.")
 
     def _connect_to_broker(self):
-        """Attempts to connect to the MQTT broker."""
+        """Attempt to connect to the MQTT broker."""
         if not self.mqtt_client.is_connected():
             try:
                 self.mqtt_client.connect_async(host=self._mqtt_address, port=self._mqtt_port)

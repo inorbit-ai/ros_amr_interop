@@ -1185,8 +1185,12 @@ def test_vda5050_controller_stitch_while_navigating(
     service_get_state,
     service_supported_actions,
 ):
-    """Test that a stitch order arriving mid-navigation extends the in-flight goal
-    via ExtendNavigation instead of sending a new nav goal (which would be rejected)."""
+    """
+    Test that a stitch order arriving mid-navigation extends the in-flight goal.
+
+    It goes through ExtendNavigation instead of sending a new nav goal (which would be
+    rejected).
+    """
     nav_through_nodes_param = Parameter(
         "enable_nav_through_nodes", type_=Parameter.Type.BOOL, value=True)
     node = VDA5050Controller(parameter_overrides=[nav_through_nodes_param])
@@ -1341,8 +1345,12 @@ def test_vda5050_controller_skipped_feedback_nodes(
     service_get_state,
     service_supported_actions,
 ):
-    """Test that when intermediate node feedback is missed (C, D), the result
-    callback still processes each skipped node individually (C, D, E)."""
+    """
+    Test that the result callback processes nodes whose feedback was missed.
+
+    When intermediate node feedback is missed (C, D), the result callback still
+    processes each skipped node individually (C, D, E).
+    """
     nav_through_nodes_param = Parameter(
         "enable_nav_through_nodes", type_=Parameter.Type.BOOL, value=True)
     node = VDA5050Controller(parameter_overrides=[nav_through_nodes_param])
@@ -1505,7 +1513,8 @@ def test_feedback_does_not_target_node_beyond_goal(
     service_get_state,
     service_supported_actions,
 ):
-    """Test that a released node beyond the goal's end is not taken as the navigation target.
+    """
+    Test that a released node beyond the goal's end is not taken as the navigation target.
 
     When a goal stops on a SOFT/HARD node, the nodes after it may already be released
     but are not part of the goal. Keeping the navigation target within the goal prevents
@@ -1545,7 +1554,8 @@ def test_extension_restores_target_cleared_by_earlier_feedback(
     service_get_state,
     service_supported_actions,
 ):
-    """Test that a confirmed extension restores the navigation target.
+    """
+    Test that a confirmed extension restores the navigation target.
 
     When the robot reaches the goal's end before the extension response arrives, feedback
     clears the target since the next node is not yet part of the goal. Restoring it keeps
@@ -1605,8 +1615,11 @@ def test_stitch_preserves_action_statuses(
     service_get_state,
     service_supported_actions,
 ):
-    """Verify that a stitch preserves existing action statuses (FINISHED/RUNNING)
-    instead of resetting them to WAITING, and only appends truly new actions."""
+    """
+    Verify that a stitch preserves existing action statuses (FINISHED/RUNNING).
+
+    It must not reset them to WAITING, and only appends truly new actions.
+    """
     node = VDA5050Controller()
     node.logger.set_level(LoggingSeverity.DEBUG)
 
@@ -1659,8 +1672,11 @@ def test_stitch_no_actions_on_stitch_node(
     service_get_state,
     service_supported_actions,
 ):
-    """Regression test: stitching when the stitch node has zero actions must not
-    wipe existing action_states (guards against the [:-0] == [:0] == [] bug)."""
+    """
+    Regression test: a stitch node with zero actions must not wipe existing action_states.
+
+    Guards against the [:-0] == [:0] == [] bug.
+    """
     node = VDA5050Controller()
     node.logger.set_level(LoggingSeverity.DEBUG)
 
@@ -1771,8 +1787,11 @@ def test_nav_through_nodes_stays_at_node_with_soft_action(
     service_get_state,
     service_supported_actions,
 ):
-    """Regression test: reaching a node with a SOFT action must not dispatch the next
-    navigation goal; the vehicle shall not drive during SOFT/HARD actions."""
+    """
+    Regression test: reaching a node with a SOFT action must not dispatch the next goal.
+
+    The vehicle shall not drive during SOFT/HARD actions.
+    """
     nav_through_nodes_param = Parameter(
         "enable_nav_through_nodes", type_=Parameter.Type.BOOL, value=True)
     node = VDA5050Controller(parameter_overrides=[nav_through_nodes_param])

@@ -625,6 +625,7 @@ class VDA5050Controller(Node):
                 ``VDACurrentAction.PAUSED``
                 ``VDACurrentAction.FINISHED``
                 ``VDACurrentAction.FAILED``
+            result_description (str): Description of the action's result
 
         """
         # Get action state from current state
