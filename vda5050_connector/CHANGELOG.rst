@@ -2,6 +2,12 @@
 Changelog for package vda5050_connector
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+2.0.2 (2026-12-10)
+------------------
+* Fix the ament lint failures (clang-format, flake8, pep257) that made the
+  buildfarm devel job unstable. No behavior change.
+  (`#104 <https://github.com/inorbit-ai/ros_amr_interop/issues/104>`_)
+
 2.0.1 (2026-12-01)
 ------------------
 * New navigation goals are rejected while a goal is active, even when the

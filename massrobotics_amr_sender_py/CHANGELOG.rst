@@ -2,6 +2,12 @@
 Changelog for package massrobotics_amr_sender
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+2.0.2 (2026-12-10)
+------------------
+* Drop the unused ``python3-pep8`` test dependency. It has no RHEL rosdep
+  rule, which kept bloom from generating RHEL 8 packages.
+  (`#105 <https://github.com/inorbit-ai/ros_amr_interop/issues/105>`_)
+
 2.0.1 (2026-12-01)
 ------------------
 * Ship the BSD-3-Clause license text with the package, and use the SPDX

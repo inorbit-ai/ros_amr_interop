@@ -2,6 +2,10 @@
 Changelog for package vda5050_serializer
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+2.0.2 (2026-12-10)
+------------------
+* No changes.
+
 2.0.1 (2026-12-01)
 ------------------
 * Ship the Apache-2.0 license text with the package, and use the SPDX
