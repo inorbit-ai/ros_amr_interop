@@ -6,8 +6,11 @@ on:
     branches: [humble-devel]
 
 jobs:
-  vda5050-connector:
-    name: vda5050_connector
+  # Mirrors the buildfarm devel job (Hdev__ros_amr_interop__ubuntu_jammy_amd64):
+  # builds every package and runs colcon test, i.e. ament lint, the
+  # vda5050_connector pytest suite and its C++ adapter gtests.
+  colcon:
+    name: colcon build and test
     runs-on: ubuntu-22.04
     container: ros:humble-ros-base
     defaults:
@@ -18,16 +21,19 @@ jobs:
       with:
         path: src/ros_amr_interop
     - name: Install dependencies
+      # rmf_inorbit_fleet_adapter has no tests and needs the RMF stack only at
+      # runtime, so its RMF keys are skipped.
       run: |
         apt-get update
         rosdep update --rosdistro humble
-        rosdep install -iy --rosdistro humble --from-paths \
-          src/ros_amr_interop/vda5050_msgs src/ros_amr_interop/vda5050_connector
+        rosdep install -iy --rosdistro humble --from-paths src/ros_amr_interop \
+          --skip-keys "rmf_fleet_adapter_python rmf_task_msgs rmf_traffic_ros2 rmf_visualization rmf_task_ros2"
     - name: Build
       run: |
         source /opt/ros/humble/setup.bash
-        colcon build --packages-up-to vda5050_connector
+        colcon build
     - name: Test
       run: |
         source install/setup.bash
-        python3 -m pytest -q src/ros_amr_interop/vda5050_connector/test
+        colcon test
+        colcon test-result --verbose
