@@ -32,22 +32,32 @@ docker run --rm -v "<dir>":/d alpine find /d -xdev -user 0 -exec chown -h "$(id 
 
 ## Testing
 
-CI (`.github/workflows/tests.yaml`) runs only the vda5050_connector pytest
-suite in `ros:humble-ros-base`. To run the same thing, from the repo root:
+CI (`.github/workflows/tests.yaml`) mirrors the buildfarm devel job
+(`Hdev__ros_amr_interop__ubuntu_jammy_amd64`): in `ros:humble-ros-base` it
+builds every package and runs `colcon test`, which covers ament lint
+(clang_format, flake8, pep257, copyright), the vda5050_connector pytest suite
+and its C++ adapter gtests. Any failure fails the job. To run the same thing,
+from the repo root:
 
 ```bash
 .ci/docker/run.sh bash -c '
   sudo apt-get update -qq && rosdep update --rosdistro humble
-  rosdep install -iy --rosdistro humble --from-paths \
-    src/ros_amr_interop/vda5050_msgs src/ros_amr_interop/vda5050_connector
-  colcon build --packages-up-to vda5050_connector
-  source install/setup.bash && python3 -m pytest -q src/ros_amr_interop/vda5050_connector/test'
+  rosdep install -iy --rosdistro humble --from-paths src/ros_amr_interop \
+    --skip-keys "rmf_fleet_adapter_python rmf_task_msgs rmf_traffic_ros2 rmf_visualization rmf_task_ros2"
+  colcon build && source install/setup.bash
+  colcon test; colcon test-result --verbose'
 ```
 
-- The suite passes on `humble-devel` and takes seconds.
-- `colcon test` also runs ament lint (clang_format, flake8, pep257). CI doesn't
-  gate on these and they already fail on `humble-devel`. Compare against the
-  base branch, and don't fix unrelated lint in a feature PR.
+- rmf_inorbit_fleet_adapter has no tests and needs the RMF stack only at
+  runtime, hence the skipped keys.
+- Lint passes on `humble-devel`. A lint failure fails CI and makes the
+  buildfarm devel job UNSTABLE.
+- Fix C++ formatting with `ament_clang_format --reformat --config
+  vda5050_connector/.clang-format <files>` inside `.ci/docker/run.sh`, so the
+  clang-format version matches Humble's. A host clang-format of another
+  version can disagree.
+- Quick loop on the connector's Python: after building, `python3 -m pytest -q
+  src/ros_amr_interop/vda5050_connector/test` takes seconds.
 - The other CI gate is pre-commit: `pre-commit run --files <changed files>`.
 
 ## Pull requests
