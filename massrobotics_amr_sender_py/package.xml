@@ -20,7 +20,6 @@
   <test_depend>common_interfaces</test_depend>
   <test_depend>python3-jsonschema</test_depend>
   <test_depend>python3-mock</test_depend>
-  <test_depend>python3-pep8</test_depend>
   <test_depend>python3-pytest</test_depend>
   <test_depend>python3-pytest-mock</test_depend>
   <test_depend>python3-yaml</test_depend>
