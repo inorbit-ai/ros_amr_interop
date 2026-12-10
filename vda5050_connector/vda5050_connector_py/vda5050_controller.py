@@ -245,8 +245,9 @@ class VDA5050Controller(Node):
         self._interface_name = read_str_parameter(self, "interface_name", DEFAULT_INTERFACE_NAME)
         # VDA 5050 2.1 6.7.1: maps the vehicle has. Empty = do not check orders' mapIds.
         # [""], not []: rclpy types an empty default as BYTE_ARRAY and then refuses a string list.
-        self._known_map_ids = [m for m in read_str_array_parameter(self, "known_map_ids", [""]) if m]
-
+        self._known_map_ids = [
+            m for m in read_str_array_parameter(self, "known_map_ids", [""]) if m
+        ]
 
     # ---- Configure ROS interfaces ----
 
@@ -608,7 +609,9 @@ class VDA5050Controller(Node):
         )
         return action_state.action_status
 
-    def _update_action_status(self, action_id: str, action_status: str, result_description: str = ""):
+    def _update_action_status(
+        self, action_id: str, action_status: str, result_description: str = ""
+    ):
         """
         Update action status on the current state given action's ID.
 
@@ -696,7 +699,9 @@ class VDA5050Controller(Node):
 
         """
         if action:
-            self._update_action_status(action.action_id, VDACurrentAction.FINISHED, action.result_description)
+            self._update_action_status(
+                action.action_id, VDACurrentAction.FINISHED, action.result_description
+            )
         self._update_state_from_adapter(future.result())
         self._publish_state()
 
@@ -905,7 +910,11 @@ class VDA5050Controller(Node):
         action_result: ProcessVDAAction.Result = future.result().result
         current_action: VDACurrentAction = action_result.result
         self._process_vda_action_goal_handle_dict.pop(current_action.action_id)
-        self._update_action_status(current_action.action_id, current_action.action_status, current_action.result_description)
+        self._update_action_status(
+            current_action.action_id,
+            current_action.action_status,
+            current_action.result_description,
+        )
         self.logger.info(f"VDA Action finished. Result: {current_action}")
 
         # Create an error entry for failed action
@@ -915,7 +924,9 @@ class VDA5050Controller(Node):
                 error_description=current_action.result_description,
                 error_level=VDAError.FATAL,
                 error_references=[
-                    VDAErrorReference(reference_key="action_id", reference_value=current_action.action_id)
+                    VDAErrorReference(
+                        reference_key="action_id", reference_value=current_action.action_id
+                    )
                 ],
             )
             current_errors = self._current_state.errors
@@ -1032,7 +1043,9 @@ class VDA5050Controller(Node):
                         ),
                         error_level=VDAError.WARNING,
                         error_references=[
-                            VDAErrorReference(reference_key="node_id", reference_value=node.node_id),
+                            VDAErrorReference(
+                                reference_key="node_id", reference_value=node.node_id
+                            ),
                             VDAErrorReference(reference_key="map_id", reference_value=map_id),
                         ],
                     )
@@ -1133,7 +1146,9 @@ class VDA5050Controller(Node):
             node for node in self._current_order.nodes if node.released
         ]
         if not base_order_nodes:
-            self.logger.error("Error while validating stitch node: current order does not have any node.")
+            self.logger.error(
+                "Error while validating stitch node: current order does not have any node."
+            )
             return False
         last_node = base_order_nodes[-1]
         stitch_node = order.nodes[0]
@@ -1383,7 +1398,6 @@ class VDA5050Controller(Node):
                         "unchanged and falling back to post-goal dispatch."
                     )
 
-
     def _reject_order(
         self,
         order: VDAOrder,
@@ -1409,7 +1423,8 @@ class VDA5050Controller(Node):
         if error == OrderRejectErrors.ORDER_UPDATE_ERROR:
             # On orderUpdateError send orderUpdateId and orderId as reference
 
-            # reference_key value is snake_case for ROS2; camelCase conversion for MQTT is done in mqtt_bridge
+            # reference_key value is snake_case for ROS2; camelCase conversion for MQTT is done in
+            # mqtt_bridge
             error_references.append(
                 VDAErrorReference(reference_key="order_id", reference_value=order.order_id)
             )
@@ -1951,7 +1966,9 @@ class VDA5050Controller(Node):
         self._nav_through_nodes_goal_pending = False
         self._navigate_through_nodes_goal_handle = future.result()
         if not self._navigate_through_nodes_goal_handle.accepted:
-            self.logger.error("Navigate through nodes goal request rejected by adapter. Trying again.")
+            self.logger.error(
+                "Navigate through nodes goal request rejected by adapter. Trying again."
+            )
             self._navigate_through_nodes_goal_handle = None
             self._current_node_goal = None
             return
