@@ -792,7 +792,8 @@ def test_vda5050_mqtt_bridge_reports_undecodable_orders(
     assert error.error_level == Error.WARNING
     assert error.error_description.startswith("order rejected: cannot decode: ")
     assert error.error_references[0].reference_key == "order_id"
-    assert error.error_references[0].reference_value == ("123" if path == ["orderId"] else "order1")
+    expected_order_id = "123" if path == ["orderId"] else "order1"
+    assert error.error_references[0].reference_value == expected_order_id
 
 
 def test_vda5050_mqtt_bridge_ignores_instant_actions_of_the_wrong_type(

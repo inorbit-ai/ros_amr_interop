@@ -37,28 +37,27 @@
 void adapter::NavThroughNodes::setupExtendNavigationService()
 {
   std::string manufacturer_name = node_->get_parameter("manufacturer_name").as_string();
-  std::string base_interface_name = std::string(node_->get_namespace()) + "/"
-      + manufacturer_name + "/" + robot_name_ + "/";
+  std::string base_interface_name =
+    std::string(node_->get_namespace()) + "/" + manufacturer_name + "/" + robot_name_ + "/";
 
   extend_navigation_srv_ = node_->create_service<ExtendNavigation>(
-      base_interface_name + "adapter/extend_navigation",
-      std::bind(&NavThroughNodes::extendNavigationCallback, this,
-                std::placeholders::_1, std::placeholders::_2));
+    base_interface_name + "adapter/extend_navigation",
+    std::bind(
+      &NavThroughNodes::extendNavigationCallback, this, std::placeholders::_1,
+      std::placeholders::_2));
 }
 
 void adapter::NavThroughNodes::extendNavigationCallback(
-    const std::shared_ptr<ExtendNavigation::Request> request,
-    std::shared_ptr<ExtendNavigation::Response> response)
+  const std::shared_ptr<ExtendNavigation::Request> request,
+  std::shared_ptr<ExtendNavigation::Response> response)
 {
-  if (request->edges.empty() || request->nodes.size() < 2)
-  {
+  if (request->edges.empty() || request->nodes.size() < 2) {
     response->success = false;
     response->message = "Need at least 1 edge and 2 nodes (stitch + target)";
     return;
   }
 
-  if (request->edges.size() != request->nodes.size() - 1)
-  {
+  if (request->edges.size() != request->nodes.size() - 1) {
     response->success = false;
     response->message = "Size mismatch: edges must equal nodes - 1";
     return;
@@ -69,15 +68,13 @@ void adapter::NavThroughNodes::extendNavigationCallback(
     std::unique_lock lock(navigation_mutex_);
 
     // A finished goal keeps its handle until the next goal replaces it.
-    if (!goal_handle_ || !goal_handle_->is_active())
-    {
+    if (!goal_handle_ || !goal_handle_->is_active()) {
       response->success = false;
       response->message = "No active navigation goal";
       return;
     }
 
-    if (nodes_msg_.empty())
-    {
+    if (nodes_msg_.empty()) {
       response->success = false;
       response->message = "Cannot stitch: no existing navigation nodes available";
       RCLCPP_WARN(node_->get_logger(), "NavThroughNodes: %s", response->message.c_str());
@@ -85,17 +82,15 @@ void adapter::NavThroughNodes::extendNavigationCallback(
     }
 
     // Validate stitch node: nodes[0] must match the last node we already have
-    const auto& stitch_node = request->nodes[0];
-    const auto& expected_node = nodes_msg_.back();
-    if (stitch_node.node_id != expected_node.node_id
-        || stitch_node.sequence_id != expected_node.sequence_id)
-    {
+    const auto & stitch_node = request->nodes[0];
+    const auto & expected_node = nodes_msg_.back();
+    if (
+      stitch_node.node_id != expected_node.node_id ||
+      stitch_node.sequence_id != expected_node.sequence_id) {
       response->success = false;
-      response->message = "Stitch node mismatch: expected node_id='"
-          + expected_node.node_id + "' seq="
-          + std::to_string(expected_node.sequence_id)
-          + ", got node_id='" + stitch_node.node_id + "' seq="
-          + std::to_string(stitch_node.sequence_id);
+      response->message = "Stitch node mismatch: expected node_id='" + expected_node.node_id +
+                          "' seq=" + std::to_string(expected_node.sequence_id) + ", got node_id='" +
+                          stitch_node.node_id + "' seq=" + std::to_string(stitch_node.sequence_id);
       RCLCPP_WARN(node_->get_logger(), "NavThroughNodes: %s", response->message.c_str());
       return;
     }
@@ -113,6 +108,5 @@ void adapter::NavThroughNodes::extendNavigationCallback(
   response->success = true;
   response->message = "Extended navigation with " + std::to_string(new_count) + " new nodes";
 
-  RCLCPP_INFO(node_->get_logger(),
-              "NavThroughNodes: %s", response->message.c_str());
+  RCLCPP_INFO(node_->get_logger(), "NavThroughNodes: %s", response->message.c_str());
 }

@@ -49,7 +49,7 @@ from vda5050_connector_py.utils import read_str_parameter, read_int_parameter
 from vda5050_connector_py.utils import convert_ros_message_to_json
 from vda5050_connector_py.utils import get_vda5050_ts
 
-from vda5050_connector_py.vda5050_controller import DEFAULT_PROTOCOL_VERSION, SUPPORTED_PROTOCOL_VERSIONS
+from vda5050_connector_py.vda5050_controller import SUPPORTED_PROTOCOL_VERSIONS
 from vda5050_connector_py.vda5050_controller import OrderRejectErrors
 
 # ROS msgs / srvs / actions
@@ -205,14 +205,15 @@ def generate_vda_instant_action_msg(instant_action):
 
 def generate_vda5050_topic_alias(vda_version):
     """
-    Create an alias for the current vda5050 version. The aliases are needed to
-    create the mqtt topics.
+    Create an alias for the current vda5050 version.
+
+    The aliases are needed to create the mqtt topics.
 
     Args:
     ----
         vda_version (string): VDA5050 version with format x.x.x.
 
-    Raises:
+    Raises
     ------
         ValueError if the alias is not within the supported values.
 
@@ -220,14 +221,17 @@ def generate_vda5050_topic_alias(vda_version):
     -------
         The alias of the version. For example, for the version '2.0.0', the alias is
         'v2'
+
     """
     if vda_version in SUPPORTED_PROTOCOL_VERSIONS:
         return f"v{vda_version[0]}"
     else:
         raise ValueError(
-            f"Invalid protocol major version. Supported versions are: {SUPPORTED_PROTOCOL_VERSIONS},"
+            "Invalid protocol major version. Supported versions are: "
+            f"{SUPPORTED_PROTOCOL_VERSIONS},"
             f"but got {vda_version}"
         )
+
 
 class MQTTBridge(Node):
     """Translates VDA5050 MQTT messages from and to ROS2."""
@@ -320,11 +324,14 @@ class MQTTBridge(Node):
         self.logger.info(f"Node {NODE_NAME} has started successfully.")
 
     def _connect_to_broker(self):
-        """Attempts to connect to the MQTT broker."""
+        """Attempt to connect to the MQTT broker."""
         if not self.mqtt_client.is_connected():
             try:
                 self.mqtt_client.connect_async(host=self._mqtt_address, port=self._mqtt_port)
-                self.logger.info(f"Attempting to connect to MQTT broker at {self._mqtt_address}:{self._mqtt_port}...")
+                self.logger.info(
+                    "Attempting to connect to MQTT broker at "
+                    f"{self._mqtt_address}:{self._mqtt_port}..."
+                )
             except Exception as e:
                 self.logger.error(f"Error during connection attempt: {e}. Will retry again.")
                 pass
