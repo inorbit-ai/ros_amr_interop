@@ -908,6 +908,37 @@ def test_instant_action_ids_tracked_on_process_instant_actions(
         assert action.action_id in node._instant_action_ids
 
 
+def test_state_request_instant_action_finishes(
+    mocker,
+    adapter_node,
+    action_server_nav_to_node,
+    action_server_process_vda_action,
+    service_get_state,
+    service_supported_actions,
+):
+    # The action is finished once the adapter's state arrives, and the state is published
+    node = VDA5050Controller()
+    spy_publish_state = mocker.spy(node, "_publish_state")
+
+    instant_actions = get_instant_actions("stateRequest")
+    action = instant_actions.actions[0]
+    mocker.patch.object(node, "get_state_from_adapter")
+    node.process_instant_actions(instant_actions)
+    node.get_state_from_adapter.assert_called_once_with(async_call=True, action=action)
+
+    future = rclpy.task.Future()
+    future.set_result(GetState.Response())
+    node._get_state_from_adapter_callback(action, future)
+
+    [action_state] = [
+        state
+        for state in node._current_state.action_states
+        if state.action_id == action.action_id
+    ]
+    assert action_state.action_status == CurrentAction.FINISHED
+    spy_publish_state.assert_called_once()
+
+
 def test_order_action_still_blocks_active_order_check(
     mocker,
     adapter_node,
