@@ -866,3 +866,36 @@ def test_vda5050_mqtt_bridge_state_information_field(
     state = json.loads(payload)
     assert state[key] == []
     assert other_key not in state
+
+
+@pytest.mark.parametrize(
+    "connection_state",
+    [Connection.ONLINE, Connection.OFFLINE],
+)
+def test_vda5050_mqtt_bridge_retains_connection_messages(
+    setup_rclpy, mock_mqtt_client, connection_state
+):
+    # VDA 5050 2.0, 6.14: "All messages on this topic shall be sent with a retained flag"
+    mqtt_bridge = MQTTBridge()
+    if connection_state == Connection.OFFLINE:
+        mqtt_bridge.on_shutdown()
+    else:
+        mqtt_bridge._publish_connection(Connection(connection_state=connection_state))
+
+    mqtt_bridge.mqtt_client.publish.assert_called_once()
+    topic, payload = mqtt_bridge.mqtt_client.publish.call_args.args
+    assert topic == "uagv/v2/robots/robot_1/connection"
+    assert json.loads(payload)["connectionState"] == connection_state
+    assert mqtt_bridge.mqtt_client.publish.call_args.kwargs["retain"] is True
+
+
+def test_vda5050_mqtt_bridge_does_not_retain_state_and_visualization(
+    setup_rclpy, mock_mqtt_client
+):
+    mqtt_bridge = MQTTBridge()
+    mqtt_bridge._publish_state(OrderState())
+    mqtt_bridge._publish_visualization(Visualization())
+
+    assert mqtt_bridge.mqtt_client.publish.call_count == 2
+    for call in mqtt_bridge.mqtt_client.publish.call_args_list:
+        assert not call.kwargs.get("retain", False)
