@@ -562,7 +562,7 @@ class MQTTBridge(Node):
 
         self.mqtt_client.disconnect()
 
-    def _publish_to_topic(self, msg, topic):
+    def _publish_to_topic(self, msg, topic, retain=False):
         """
         Publish a ROS2 message to an MQTT topic.
 
@@ -570,11 +570,12 @@ class MQTTBridge(Node):
         ----
             msg (Any): VDA5050 ROS2 message.
             topic (str): topic for publishing the VDA5050 MQTT message.
+            retain (bool): whether the broker keeps the message for later subscribers.
 
         """
         json_msg = convert_ros_message_to_json(msg)
         self.logger.debug(f"Publishing MQTT message to topic {topic}: {json_msg}")
-        self.mqtt_client.publish(topic, json_msg)
+        self.mqtt_client.publish(topic, json_msg, retain=retain)
 
     def _publish_state(self, msg: VDAOrderState):
         """
@@ -625,7 +626,9 @@ class MQTTBridge(Node):
             major_version=self.vda5050_version_alias,
             interface_name=self._interface_name
         )
-        self._publish_to_topic(msg, topic)
+        # VDA 5050 requires the retained flag on this topic. It also replaces the last will the
+        # broker may have retained from an earlier session.
+        self._publish_to_topic(msg, topic, retain=True)
 
     def _publish_visualization(self, msg: VDAVisualization):
         """
